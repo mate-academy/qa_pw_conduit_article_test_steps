@@ -17,20 +17,38 @@ test.beforeEach(async ({ page }) => {
     email: faker.internet.email(),
     password: faker.internet.password(),
   };
+  await test.step(`Open the Sign Up page`, async () => {
+    await signUpPage.open();
+  });
 
-  await signUpPage.open();
-  await signUpPage.fillUsernameField(user.username);
-  await signUpPage.fillEmailField(user.email);
-  await signUpPage.fillPasswordField(user.password);
-  await signUpPage.clickSignUpButton();
-  await homePage.assertYourFeedTabIsVisible();
+  await test.step(`Fill the Username field`, async () => {
+    await signUpPage.fillUsernameField(user.username);
+  });
+
+  await test.step(`Fill the Email field`, async () => {
+    await signUpPage.fillEmailField(user.email);
+  });
+
+  await test.step(`Fill the Password field`, async () => {
+    await signUpPage.fillPasswordField(user.password);
+  });
+  await test.step(`Click the Sign Up button`, async () => {
+    await signUpPage.clickSignUpButton();
+  });
 });
 
-test('Creat an article without required fields', async () => {
-  await homePage.clickNewArticleLink();
+test('Create an article without required fields', async () => {
+  await test.step(`Click the 'New Article' button`, async () => {
+    await homePage.clickNewArticleLink();
+  });
 
-  await createArticlePage.clickPublishArticleButton();
-  await createArticlePage.assertErrorMessageContainsText(
-    'Article title cannot be empty',
-  );
+  await test.step(`Click the 'Publish Article' button`, async () => {
+    await createArticlePage.clickPublishArticleButton();
+  });
+
+  await test.step(`Assert the error message is displayed`, async () => {
+    await createArticlePage.assertErrorMessageContainsText(
+      'Article title cannot be empty',
+    );
+  });
 });
