@@ -18,12 +18,24 @@ test.beforeEach(async ({ page }) => {
     email: faker.internet.email(),
     password: faker.internet.password(),
   };
+  await test.step(`Open the Sign Up page`, async () => {
+    await signUpPage.open();
+  });
 
-  await signUpPage.open();
-  await signUpPage.fillUsernameField(user.username);
-  await signUpPage.fillEmailField(user.email);
-  await signUpPage.fillPasswordField(user.password);
-  await signUpPage.clickSignUpButton();
+  await test.step(`Fill the Username field`, async () => {
+    await signUpPage.fillUsernameField(user.username);
+  });
+
+  await test.step(`Fill the Email field`, async () => {
+    await signUpPage.fillEmailField(user.email);
+  });
+
+  await test.step(`Fill the Password field`, async () => {
+    await signUpPage.fillPasswordField(user.password);
+  });
+  await test.step(`Click the Sign Up button`, async () => {
+    await signUpPage.clickSignUpButton();
+  });
 });
 
 test('Create an article with all filled fields', async () => {
@@ -43,12 +55,15 @@ test('Create an article with all filled fields', async () => {
     await createArticlePage.fillArticleTextField(faker.lorem.paragraph());
   });
 
+  await test.step(`Fill the 'Article Tag' field`, async () => {
+    await createArticlePage.fillArticleTagField(faker.lorem.word());
+  });
+
   await test.step(`Click the 'Publish Article' button`, async () => {
     await createArticlePage.clickPublishArticleButton();
   });
 
-  // eslint-disable-next-line max-len
-  await test.step(`Assert the Article with title '${title}' is created`, async () => {
+  await test.step(`The article title '${title}' is visible`, async () => {
     await createArticlePage.assertArticleTitleIsVisible(title);
   });
 });

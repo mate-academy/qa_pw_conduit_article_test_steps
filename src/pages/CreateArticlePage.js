@@ -60,15 +60,13 @@ export class CreateArticlePage {
   async fillArticleTagField(tag) {
     await test.step(`Fill the 'Article Tag' field`, async () => {
       await this.articleTagField.fill(tag);
+      await this.articleTagField.press('Enter');
     });
   }
   async assertArticleTitleIsVisible(title) {
-    await test.step(
-      `Assert the Article with title '${title}' is created`,
-      async () => {
+    await test.step(`Assert article '${title}' is created`, async () => {
       await expect(this.articlePage).toBeVisible();
       await expect(this.articlePage).toHaveText(title);
-      },
-    );
+    });
   }
 }

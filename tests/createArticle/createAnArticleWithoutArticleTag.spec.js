@@ -1,4 +1,3 @@
- 
 import { test } from '@playwright/test';
 import { SignUpPage } from '../../src/pages/SignUpPage';
 import { HomePage } from '../../src/pages/HomePage';
@@ -19,12 +18,24 @@ test.beforeEach(async ({ page }) => {
     email: faker.internet.email(),
     password: faker.internet.password(),
   };
+  await test.step(`Open the Sign Up page`, async () => {
+    await signUpPage.open();
+  });
 
-  await signUpPage.open();
-  await signUpPage.fillUsernameField(user.username);
-  await signUpPage.fillEmailField(user.email);
-  await signUpPage.fillPasswordField(user.password);
-  await signUpPage.clickSignUpButton();
+  await test.step(`Fill the Username field`, async () => {
+    await signUpPage.fillUsernameField(user.username);
+  });
+
+  await test.step(`Fill the Email field`, async () => {
+    await signUpPage.fillEmailField(user.email);
+  });
+
+  await test.step(`Fill the Password field`, async () => {
+    await signUpPage.fillPasswordField(user.password);
+  });
+  await test.step(`Click the Sign Up button`, async () => {
+    await signUpPage.clickSignUpButton();
+  });
 });
 
 test('Create an article without Tag', async () => {
@@ -48,10 +59,7 @@ test('Create an article without Tag', async () => {
     await createArticlePage.clickPublishArticleButton();
   });
 
-  await test.step(
-    `Assert the Article with title '${title}' is created`,
-    async () => {
+  await test.step(`Assert article '${title}' is created`, async () => {
     await createArticlePage.assertArticleTitleIsVisible(title);
-    },
-  );
+  });
 });

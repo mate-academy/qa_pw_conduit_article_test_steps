@@ -7,7 +7,7 @@ import { faker } from '@faker-js/faker';
 let homePage;
 let createArticlePage;
 
-test('Create an article without required fields', async ({ page }) => {
+test.beforeEach(async ({ page }) => {
   const signUpPage = new SignUpPage(page);
   homePage = new HomePage(page);
   createArticlePage = new CreateArticlePage(page);
@@ -17,14 +17,27 @@ test('Create an article without required fields', async ({ page }) => {
     email: faker.internet.email(),
     password: faker.internet.password(),
   };
+  await test.step(`Open the Sign Up page`, async () => {
+    await signUpPage.open();
+  });
 
-  await signUpPage.open();
-  await signUpPage.fillUsernameField(user.username);
-  await signUpPage.fillEmailField(user.email);
-  await signUpPage.fillPasswordField(user.password);
-  await signUpPage.clickSignUpButton();
+  await test.step(`Fill the Username field`, async () => {
+    await signUpPage.fillUsernameField(user.username);
+  });
 
+  await test.step(`Fill the Email field`, async () => {
+    await signUpPage.fillEmailField(user.email);
+  });
 
+  await test.step(`Fill the Password field`, async () => {
+    await signUpPage.fillPasswordField(user.password);
+  });
+  await test.step(`Click the Sign Up button`, async () => {
+    await signUpPage.clickSignUpButton();
+  });
+});
+
+test('Create an article without required fields', async () => {
   await test.step(`Click the 'New Article' button`, async () => {
     await homePage.clickNewArticleLink();
   });
