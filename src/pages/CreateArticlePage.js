@@ -60,7 +60,7 @@ export class CreateArticlePage {
   async fillArticleTagField(tag) {
     await test.step(`Fill the 'Article Tag' field`, async () => {
       await this.articleTagField.fill(tag);
-      await this.articleTagField.press('Enter');
+      await this.page.keyboard.press('Enter');
     });
   }
   async assertArticleTitleIsVisible(title) {
