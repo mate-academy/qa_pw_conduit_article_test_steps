@@ -34,7 +34,7 @@ export class CreateArticlePage {
   async fillTagField(tag) {
     await test.step(`Add the '${tag}' article tag`, async () => {
       await this.tagField.fill(tag);
-      await this.tagField.press('Enter');
+      await this.page.keyboard.press('Enter');
     });
   }
 
