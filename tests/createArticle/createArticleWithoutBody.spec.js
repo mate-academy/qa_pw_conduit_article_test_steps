@@ -1,4 +1,4 @@
-import { test } from '@playwright/test';
+import { expect, test } from '@playwright/test';
 import { SignUpPage } from '../../src/pages/SignUpPage';
 import { HomePage } from '../../src/pages/HomePage';
 import { CreateArticlePage } from '../../src/pages/CreateArticlePage';
@@ -32,5 +32,7 @@ test('Creat an article without body', async () => {
   await createArticlePage.fillArticleDescription('Random Description text');
   await createArticlePage.fillArticleTags('Random Tags text');
   await createArticlePage.clickPublishArticleButton();
-
+  await createArticlePage.assertErrorMessageContainsText(
+    'Article body cannot be empty'
+  );
 })

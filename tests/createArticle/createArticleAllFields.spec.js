@@ -27,11 +27,12 @@ test.beforeEach(async ({ page }) => {
 });
 
 test('Creat an article with all fields', async () => {
+  const title = 'Random title text';
   await homePage.clickNewArticleLink();
-  await createArticlePage.fillArticleTitle('Random title text');
+  await createArticlePage.fillArticleTitle(title);
   await createArticlePage.fillArticleDescription('Random Description text');
   await createArticlePage.fillArticleBody('Random Body text');
   await createArticlePage.fillArticleTags('Random Tags text');
   await createArticlePage.clickPublishArticleButton();
-
+  await createArticlePage.assertArticleIsCreated(title);
 })

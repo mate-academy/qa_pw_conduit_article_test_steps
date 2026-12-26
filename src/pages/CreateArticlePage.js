@@ -15,7 +15,8 @@ export class CreateArticlePage {
       'Write your article (in markdown)'
     );
     this.articleTags = page.getByPlaceholder('Enter tags');
-  }
+    this.articleHeading = page.locator('h1');  
+}
 
   async clickPublishArticleButton() {
     await test.step(`Click the 'Publish Article' button`, async () => {
@@ -50,7 +51,7 @@ export class CreateArticlePage {
   async fillArticleTags(text) {
     await test.step('Fill the Article tags', async () => {
       await this.articleTags.fill(text);
-      await this.articleTags.press('Enter');
+      await this.page.keyboard.press('Enter');
   });
 }
 
@@ -59,4 +60,11 @@ export class CreateArticlePage {
       await expect(this.errorMessage).toContainText(messageText);
     });
   }
+
+  async assertArticleIsCreated(title) {
+  await test.step(`Assert the '${title}' article is created`, async () => {
+    await expect(this.articleHeading).toContainText(title);
+  });
+}
+
 }
